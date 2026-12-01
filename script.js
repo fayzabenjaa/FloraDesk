@@ -8,18 +8,29 @@ const search = document.getElementById('search');
 const categorie = document.getElementById('categorie');
 const alert = document.getElementById('alert');
 
+let plantList = []
+let quantit = []
+let valeur = []
 
+function total(){
+    const total = quantit.reduce((a, b)=> a + b);
+    QuantiteGlobale.innerHTML +=`${total}`;
+}
+function globale(){
+    const global = valeur.reduce((a, b)=> a + b);
+    ValeurTotale.innerHTML= `${global} DH`;
+}
 
 async function Plants() {
     const plants = await getPlanets()
-    const quantity = []
-    const valeur = []
+    plantList = plants
+    
 
-    plantsCountainer.innerHTML=""
     references.innerHTML=""
     QuantiteGlobale.innerHTML ="";
     ValeurTotale.innerHTML ="";
 
+     plantsCountainer.innerHTML=""
         plants.forEach(plant => {
         plantsCountainer.innerHTML+=`
         <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
@@ -43,23 +54,22 @@ async function Plants() {
             </div>
         </article>
         `;
-        references.innerHTML = `${plants.length}`;
-        quantity.push(plant.quantity)
+        references.innerHTML = `${plantList.length}`;
+        quantit.push(plant.quantity)
         valeur.push(plant.price * plant.quantity)
         
     });
     
-    
-    const total = quantity.reduce((a, b)=> a + b);
-    QuantiteGlobale.innerHTML +=`${total}`;
+    total()
+    globale()
 
-    const global = valeur.reduce((a, b)=> a + b);
-    ValeurTotale.innerHTML= `${global} DH`;
+}
+Plants()
 
-    search.addEventListener('input', ()=>{
+ search.addEventListener('input', ()=>{
     const value = search.value.toLowerCase()
 
-    const filterPlants = plants.filter(plant=>{
+    const filterPlants = plantList.filter(plant=>{
         return plant.name.toLowerCase().includes(value);
     })
     plantsCountainer.innerHTML = ""
@@ -97,10 +107,6 @@ async function Plants() {
     })
 
 })
-
-    
-}
-Plants()
 
 categorie.addEventListener("change", async(e) => {
     const plants = await getPlanets()
@@ -185,7 +191,40 @@ addPlant.addEventListener('click', (e)=>{
       price: price.value
     }
     console.log(plant)  
-    
+    plantList.push(plant)
+    plantsCountainer.innerHTML=""
+        plantList.forEach(plant => {
+        plantsCountainer.innerHTML+=`
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
+        ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
+            <div class="flex flex-row gap-5">
+                <div>
+                    <p class="text-gray-900 font-bold">${plant.name}</p>
+                    <p class="text-gray-600"><em>${plant.scientificName}</em></p>
+                </div>
+                <p class="${plant.quantity <= 5 ? `text-red-700`:""} text-gray-900 font-bold ml-auto justify-end text-green-700 ">${plant.quantity} article</p>
+            </div>
+            <p class="text-gray-600">${plant.category} . ${plant.exposition}</p>
+            <div class="flex flex-row gap-5">
+                <p class="text-gray-600">watering : ${plant.watering}</p>
+                <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 m-2">
+                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+            </div>
+        </article>
+        `;
+        references.innerHTML = `${plantList.length}`;
+        quantit.push(plant.quantity)
+        valeur.push(plant.price * plant.quantity)
+        
+    });
 
+    total()
+    globale()
 })
+
+
 
