@@ -5,10 +5,12 @@ const references = document.getElementById('references');
 const QuantiteGlobale = document.getElementById('QuantiteGlobale');
 const ValeurTotale= document.getElementById('ValeurTotale');
 const search = document.getElementById('search');
-const categorie = document.getElementById('categorie')
+const categorie = document.getElementById('categorie');
+const alert = document.getElementById('alert');
 
 
-async function plants() {
+
+async function Plants() {
     const plants = await getPlanets()
     const quantity = []
     const valeur = []
@@ -18,7 +20,7 @@ async function plants() {
     QuantiteGlobale.innerHTML ="";
     ValeurTotale.innerHTML ="";
 
-    plants.forEach(plant => {
+        plants.forEach(plant => {
         plantsCountainer.innerHTML+=`
         <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
         ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
@@ -46,7 +48,8 @@ async function plants() {
         valeur.push(plant.price * plant.quantity)
         
     });
-    // console.log(categorie.valeur)
+    
+    
     const total = quantity.reduce((a, b)=> a + b);
     QuantiteGlobale.innerHTML +=`${total}`;
 
@@ -60,6 +63,14 @@ async function plants() {
         return plant.name.toLowerCase().includes(value);
     })
     plantsCountainer.innerHTML = ""
+    alert.innerHTML =""
+    if(filterPlants.length === 0){
+        alert.innerHTML+=`
+        <div class="flex justify-center items-center m-20">
+             <p class="text-red-800 font-bold text-4xl">aucun article avec se nom</p>
+        </div>
+        `;
+    }
     filterPlants.forEach((plant)=>{
         plantsCountainer.innerHTML+=`
         <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
@@ -86,9 +97,10 @@ async function plants() {
     })
 
 })
+
     
 }
-plants()
+Plants()
 
 categorie.addEventListener("change", async(e) => {
     const plants = await getPlanets()
@@ -152,5 +164,28 @@ categorie.addEventListener("change", async(e) => {
         })
 })
 
+const addPlant = document.getElementById('addPlant')
+const nom = document.getElementById('nom');
+const addCategorie = document.getElementById('addCategorie');
+const scientificName = document.getElementById('scientificName');
+const quantity = document.getElementById('quantity');
+const price = document.getElementById('price');
+const watering = document.getElementById('watering');
+const exposition = document.getElementById('exposition');
 
+addPlant.addEventListener('click', (e)=>{
+    e.preventDefault()
+    const plant = {
+      name: nom.value,
+      scientificName: scientificName.value,
+      category: addCategorie.value,
+      exposition: exposition.value,
+      watering: watering.value,
+      quantity: quantity.value,
+      price: price.value
+    }
+    console.log(plant)  
+    
+
+})
 
