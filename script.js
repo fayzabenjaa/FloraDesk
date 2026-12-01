@@ -25,7 +25,7 @@ async function plants() {
                     <p class="text-gray-900 font-bold">${plant.name}</p>
                     <p class="text-gray-600"><em>${plant.scientificName}</em></p>
                 </div>
-                <p class="text-gray-900 font-bold ml-auto justify-end text-green-700">${plant.quantity} article</p>
+                <p class="${plant.quantity <= 5 ? `text-red-700`:""} text-gray-900 font-bold ml-auto justify-end text-green-700 ">${plant.quantity} article</p>
             </div>
             <p class="text-gray-600">${plant.category} . ${plant.exposition}</p>
             <div class="flex flex-row gap-5">
