@@ -1,13 +1,25 @@
 import { getPlanets } from "./data.js";
 
-const plantsCountainer = document.getElementById('plantsCountainer')
+const plantsCountainer = document.getElementById('plantsCountainer');
+const references = document.getElementById('references');
+const QuantiteGlobale = document.getElementById('QuantiteGlobale');
+const ValeurTotale= document.getElementById('ValeurTotale');
 
 async function plants() {
     const plants = await getPlanets()
+    let quantity = []
+    let valeur = []
+
     plantsCountainer.innerHTML=""
+    references.innerHTML=""
+    QuantiteGlobale.innerHTML ="";
+    ValeurTotale.innerHTML ="";
+
     plants.forEach(plant => {
         plantsCountainer.innerHTML+=`
-        <article class="bg-white rounded-2xl p-5 m-5">
+        <article class="bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
+        <img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">
             <div class="flex flex-row gap-5">
                 <div>
                     <p class="text-gray-900 font-bold">${plant.name}</p>
@@ -26,6 +38,18 @@ async function plants() {
             </div>
         </article>
         `;
+        references.innerHTML = `${plants.length}`;
+        quantity.push(plant.quantity)
+        valeur.push(plant.price * plant.quantity)
+        
     });
+    const total = quantity.reduce((a, b)=> a + b);
+    QuantiteGlobale.innerHTML +=`${total}`;
+
+    const global = valeur.reduce((a, b)=> a + b);
+    ValeurTotale.innerHTML= `${global} DH`;
+    
 }
 plants()
+
+
