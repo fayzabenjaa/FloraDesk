@@ -6,6 +6,7 @@ const QuantiteGlobale = document.getElementById('QuantiteGlobale');
 const ValeurTotale= document.getElementById('ValeurTotale');
 const search = document.getElementById('search');
 const categorie = document.getElementById('categorie');
+const trie = document.getElementById('trie');
 const alert = document.getElementById('alert');
 
 let plantList = []
@@ -21,10 +22,36 @@ function globale(){
     ValeurTotale.innerHTML= `${global} DH`;
 }
 
+function displayPlant(PlantsArray){
+    plantsCountainer = "";
+    PlantsArray.forEach(plant => {
+        plantsCountainer.innerHTML+=`
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
+        ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
+            <div class="flex flex-row gap-5">
+                <div>
+                    <p class="text-gray-900 font-bold">${plant.name}</p>
+                    <p class="text-gray-600"><em>${plant.scientificName}</em></p>
+                </div>
+                <p class="${plant.quantity <= 5 ? `text-red-700`:""} text-gray-900 font-bold ml-auto justify-end text-green-700 ">${plant.quantity} article</p>
+            </div>
+            <p class="text-gray-600">${plant.category} . ${plant.exposition}</p>
+            <div class="flex flex-row gap-5">
+                <p class="text-gray-600">watering : ${plant.watering}</p>
+                <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 m-2">
+                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+            </div>
+        </article>
+        `;})
+}
+
 async function Plants() {
     const plants = await getPlanets()
     plantList = plants
-    
 
     references.innerHTML=""
     QuantiteGlobale.innerHTML ="";
@@ -108,17 +135,16 @@ Plants()
 
 })
 
-categorie.addEventListener("change", async(e) => {
-    const plants = await getPlanets()
+categorie.addEventListener("change", (e) => {
     plantsCountainer.innerHTML=""
     console.log(e.target.value)
     const categorieWanted = e.target.value
     if(categorieWanted === "toutes"){
-        plants.forEach(plant=>{
+        plantList.forEach(plant=>{
             plantsCountainer.innerHTML+=`
         <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
         ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
-        <img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">
+        ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
             <div class="flex flex-row gap-5">
                 <div>
                     <p class="text-gray-900 font-bold">${plant.name}</p>
@@ -140,7 +166,7 @@ categorie.addEventListener("change", async(e) => {
         })
     }
         
-        const planteInterieur = plants.filter(plant => {
+        const planteInterieur = plantList.filter(plant => {
             return plant.category === categorieWanted
         })
         console.log(planteInterieur)
@@ -170,6 +196,98 @@ categorie.addEventListener("change", async(e) => {
         })
 })
 
+trie.addEventListener('change', (e)=>{
+    // plantsCountainer.innerHTML = "";
+    const triepar = e.target.value
+    if(triepar === "nom (A-Z)"){
+        const AZ = [...plantList].sort(
+            (a, b)=> a.name.localeCompare(b.name)
+        )
+        plantsCountainer.innerHTML ="";
+        AZ.forEach(plant => {
+        plantsCountainer.innerHTML+=`
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
+        ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
+            <div class="flex flex-row gap-5">
+                <div>
+                    <p class="text-gray-900 font-bold">${plant.name}</p>
+                    <p class="text-gray-600"><em>${plant.scientificName}</em></p>
+                </div>
+                <p class="${plant.quantity <= 5 ? `text-red-700`:""} text-gray-900 font-bold ml-auto justify-end text-green-700 ">${plant.quantity} article</p>
+            </div>
+            <p class="text-gray-600">${plant.category} . ${plant.exposition}</p>
+            <div class="flex flex-row gap-5">
+                <p class="text-gray-600">watering : ${plant.watering}</p>
+                <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 m-2">
+                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+            </div>
+        </article>
+        `;})
+
+    }else if (triepar === "prix croissant"){
+        const croissant  = [...plantList].sort(
+            (a, b)=> a.price - b.price
+        )
+        plantsCountainer.innerHTML = "";
+        croissant.forEach(plant => {
+        plantsCountainer.innerHTML+=`
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
+        ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
+            <div class="flex flex-row gap-5">
+                <div>
+                    <p class="text-gray-900 font-bold">${plant.name}</p>
+                    <p class="text-gray-600"><em>${plant.scientificName}</em></p>
+                </div>
+                <p class="${plant.quantity <= 5 ? `text-red-700`:""} text-gray-900 font-bold ml-auto justify-end text-green-700 ">${plant.quantity} article</p>
+            </div>
+            <p class="text-gray-600">${plant.category} . ${plant.exposition}</p>
+            <div class="flex flex-row gap-5">
+                <p class="text-gray-600">watering : ${plant.watering}</p>
+                <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 m-2">
+                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+            </div>
+        </article>
+        `;})
+    }else if(triepar === "prix décroissant"){
+        const décroissant = [...plantList].sort(
+            (a, b)=> b.price - a.price
+        )
+        plantsCountainer.innerHTML = "";
+        décroissant.forEach(plant => {
+        plantsCountainer.innerHTML+=`
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
+        ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
+            <div class="flex flex-row gap-5">
+                <div>
+                    <p class="text-gray-900 font-bold">${plant.name}</p>
+                    <p class="text-gray-600"><em>${plant.scientificName}</em></p>
+                </div>
+                <p class="${plant.quantity <= 5 ? `text-red-700`:""} text-gray-900 font-bold ml-auto justify-end text-green-700 ">${plant.quantity} article</p>
+            </div>
+            <p class="text-gray-600">${plant.category} . ${plant.exposition}</p>
+            <div class="flex flex-row gap-5">
+                <p class="text-gray-600">watering : ${plant.watering}</p>
+                <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 m-2">
+                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+            </div>
+        </article>
+        `;})
+    }
+})
+
+
 const addPlant = document.getElementById('addPlant')
 const nom = document.getElementById('nom');
 const addCategorie = document.getElementById('addCategorie');
@@ -192,7 +310,12 @@ addPlant.addEventListener('click', (e)=>{
     }
     console.log(plant)  
     plantList.push(plant)
+    
     plantsCountainer.innerHTML=""
+    references.innerHTML=""
+    QuantiteGlobale.innerHTML ="";
+    ValeurTotale.innerHTML ="";
+
         plantList.forEach(plant => {
         plantsCountainer.innerHTML+=`
         <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
