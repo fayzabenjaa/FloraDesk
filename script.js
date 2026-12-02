@@ -76,8 +76,8 @@ async function Plants() {
                 <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
             </div>
             <div class="grid grid-cols-2 gap-2 m-2">
-                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
-                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+                <button data-id="${plant.id}" class="modifie text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button data-id="${plant.id}" class="delet text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
             </div>
         </article>
         `;
@@ -126,8 +126,8 @@ Plants()
                 <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
             </div>
             <div class="grid grid-cols-2 gap-2 m-2">
-                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
-                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+                <button data-id="${plant.id}" class="modifie text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button data-id="${plant.id}" class="delet text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
             </div>
         </article>
         `;
@@ -158,8 +158,8 @@ categorie.addEventListener("change", (e) => {
                 <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
             </div>
             <div class="grid grid-cols-2 gap-2 m-2">
-                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
-                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+                <button data-id="${plant.id}" class="modifie text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button data-id="${plant.id}" class="delet text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
             </div>
         </article>
         `;
@@ -188,8 +188,8 @@ categorie.addEventListener("change", (e) => {
                 <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
             </div>
             <div class="grid grid-cols-2 gap-2 m-2">
-                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
-                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+                <button data-id="${plant.id}" class="modifie text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button data-id="${plant.id}" class="delet text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
             </div>
         </article>
         `;
@@ -197,7 +197,6 @@ categorie.addEventListener("change", (e) => {
 })
 
 trie.addEventListener('change', (e)=>{
-    // plantsCountainer.innerHTML = "";
     const triepar = e.target.value
     if(triepar === "nom (A-Z)"){
         const AZ = [...plantList].sort(
@@ -222,8 +221,8 @@ trie.addEventListener('change', (e)=>{
                 <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
             </div>
             <div class="grid grid-cols-2 gap-2 m-2">
-                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
-                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+                <button data-id="${plant.id}" class="modifie text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button data-id="${plant.id}" class="delet text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
             </div>
         </article>
         `;})
@@ -251,8 +250,8 @@ trie.addEventListener('change', (e)=>{
                 <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
             </div>
             <div class="grid grid-cols-2 gap-2 m-2">
-                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
-                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+                <button data-id="${plant.id}" class="modifie text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button data-id="${plant.id}" class="delet text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
             </div>
         </article>
         `;})
@@ -279,8 +278,8 @@ trie.addEventListener('change', (e)=>{
                 <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
             </div>
             <div class="grid grid-cols-2 gap-2 m-2">
-                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
-                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+                <button data-id="${plant.id}" class="modifie text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button data-id="${plant.id}" class="delet text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
             </div>
         </article>
         `;})
@@ -334,8 +333,8 @@ addPlant.addEventListener('click', (e)=>{
                 <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
             </div>
             <div class="grid grid-cols-2 gap-2 m-2">
-                <button class="text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
-                <button class="text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+                <button data-id="${plant.id}" class="modifie text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button data-id="${plant.id}" class="delet text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
             </div>
         </article>
         `;
@@ -350,4 +349,42 @@ addPlant.addEventListener('click', (e)=>{
 })
 
 
+plantsCountainer.addEventListener('click', (e)=>{
+    const buttondelet = e.target.closest('.delet')
+    if(!buttondelet) return;
+    if (!confirm("Supprimer cet plant ?")) return;
+    const deletPlant = buttondelet.dataset.id
 
+    plantList.forEach((plant, index)=>{
+        if(plant.id === deletPlant){
+            plantList.splice(index, 1)
+        }
+    })
+
+    plantsCountainer.innerHTML=""
+    plantList.forEach(plant => {
+        plantsCountainer.innerHTML+=`
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
+        ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
+            <div class="flex flex-row gap-5">
+                <div>
+                    <p class="text-gray-900 font-bold">${plant.name}</p>
+                    <p class="text-gray-600"><em>${plant.scientificName}</em></p>
+                </div>
+                <p class="${plant.quantity <= 5 ? `text-red-700`:""} text-gray-900 font-bold ml-auto justify-end text-green-700 ">${plant.quantity} article</p>
+            </div>
+            <p class="text-gray-600">${plant.category} . ${plant.exposition}</p>
+            <div class="flex flex-row gap-5">
+                <p class="text-gray-600">watering : ${plant.watering}</p>
+                <p class="text-gray-900 font-bold ml-auto justify-end">${plant.price} DH</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 m-2">
+                <button data-id="${plant.id}" class="modifie text-green-200 border border-green-800 bg-green-700 hover:bg-green-600 rounded-2xl p-1">modifie</button>
+                <button data-id="${plant.id}" class="delet text-red-200 border border-red-800 bg-red-700 hover:bg-red-600 rounded-2xl p-1">delet</button>
+            </div>
+        </article>
+        `;
+    })
+
+})
