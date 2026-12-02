@@ -19,14 +19,14 @@ function total(){
 }
 function globale(){
     const global = valeur.reduce((a, b)=> a + b);
-    ValeurTotale.innerHTML= `${global} DH`;
+    ValeurTotale.innerHTML= `${global}`;
 }
 
 function displayPlant(PlantsArray){
     plantsCountainer = "";
     PlantsArray.forEach(plant => {
         plantsCountainer.innerHTML+=`
-        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-2 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
         ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
         ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
             <div class="flex flex-row gap-5">
@@ -60,7 +60,7 @@ async function Plants() {
      plantsCountainer.innerHTML=""
         plants.forEach(plant => {
         plantsCountainer.innerHTML+=`
-        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-2 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
         ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
         <img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">
             <div class="flex flex-row gap-5">
@@ -110,7 +110,7 @@ Plants()
     }
     filterPlants.forEach((plant)=>{
         plantsCountainer.innerHTML+=`
-        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-2 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
         ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
         <img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">
             <div class="flex flex-row gap-5">
@@ -172,7 +172,7 @@ categorie.addEventListener("change", (e) => {
         console.log(planteInterieur)
         planteInterieur.forEach(plant=>{
             plantsCountainer.innerHTML+=`
-        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-2 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
         ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
         <img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">
             <div class="flex flex-row gap-5">
@@ -205,7 +205,7 @@ trie.addEventListener('change', (e)=>{
         plantsCountainer.innerHTML ="";
         AZ.forEach(plant => {
         plantsCountainer.innerHTML+=`
-        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-2 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
         ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
         ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
             <div class="flex flex-row gap-5">
@@ -234,7 +234,7 @@ trie.addEventListener('change', (e)=>{
         plantsCountainer.innerHTML = "";
         croissant.forEach(plant => {
         plantsCountainer.innerHTML+=`
-        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-2 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
         ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
         ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
             <div class="flex flex-row gap-5">
@@ -262,7 +262,7 @@ trie.addEventListener('change', (e)=>{
         plantsCountainer.innerHTML = "";
         décroissant.forEach(plant => {
         plantsCountainer.innerHTML+=`
-        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-1 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
+        <article class=" bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-2 ${plant.quantity <= 5 ? `border border-red-500`: ""}">
         ${plant.quantity <= 5 ? `<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>` : ""}
         ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 flex justify-center items-center m-1 rounded-2xl">` : ""}
             <div class="flex flex-row gap-5">
@@ -296,8 +296,32 @@ const price = document.getElementById('price');
 const watering = document.getElementById('watering');
 const exposition = document.getElementById('exposition');
 
+const error = document.getElementById('error');
+
 addPlant.addEventListener('click', (e)=>{
     e.preventDefault()
+    // if(nom.value || scientificName.value || quantity.value || price.value === ""){
+    //     error.textContent = `completer la formul`;
+    //     nom.classList.add('border-red-500')
+    //     scientificName.classList.add('border-red-500')
+    //     addCategorie.classList.add('border-red-500')
+    //     exposition.classList.add('border-red-500')
+    //     watering.classList.add('border-red-500')
+    //     quantity.classList.add('border-red-500')
+    //     price.classList.add('border-red-500')
+    //     return
+    // }
+
+    //  error.textContent = ""
+    //     nom.classList.remove('border-red-500')
+    //     scientificName.classList.remove('border-red-500')
+    //     addCategorie.classList.remove('border-red-500')
+    //     exposition.classList.remove('border-red-500')
+    //     watering.classList.remove('border-red-500')
+    //     quantity.classList.remove('border-red-500')
+    //     price.classList.remove('border-red-500')
+
+
     const plant = {
       name: nom.value,
       scientificName: scientificName.value,
@@ -358,6 +382,12 @@ plantsCountainer.addEventListener('click', (e)=>{
     plantList.forEach((plant, index)=>{
         if(plant.id === deletPlant){
             plantList.splice(index, 1)
+            references.innerHTML = `${plantList.length}`;
+            const newQuantity = QuantiteGlobale.textContent
+            QuantiteGlobale.innerHTML = `${newQuantity - plant.quantity}`
+            const newValue = ValeurTotale.textContent
+            console.log(newValue - plant.price)
+            ValeurTotale.innerHTML = `${newValue - plant.price} `
         }
     })
 
@@ -386,5 +416,14 @@ plantsCountainer.addEventListener('click', (e)=>{
         </article>
         `;
     })
+
+})
+let editId = null 
+let oldPlant = null
+plantsCountainer.addEventListener('click', (e)=>{
+    const buttonEdit = e.target.closest('.modifie')
+    if(!buttonEdit) return;
+    editId = buttonEdit.dataset.id
+    oldPlant = buttonEdit.closest("article")
 
 })
