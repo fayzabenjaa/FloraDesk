@@ -1,5 +1,5 @@
 import { AllPlants } from "./localstorage.js";
-
+import { getPlanets } from "./data.js";
 let plantList = AllPlants();
 
 const plantsCountainer = document.getElementById('PlantsCards');
@@ -59,10 +59,14 @@ function renderPlants(plants) {
     });
 }
 
-function filterAndSort() {
+async function filterAndSort() {
+    const plants = await getPlanets();
+            plantList = plants;
     const searchValue = search ? search.value.toLowerCase().trim() : "";
     const categoryValue = categorie ? categorie.value : "toutes";
     const sortValue = trie ? trie.value : "";
+    console.log(search.value, categorie.value)
+    console.log(plantList)
 
     let result = plantList.filter(plant => {
         const matchName = plant.name.toLowerCase().includes(searchValue);
@@ -75,14 +79,17 @@ function filterAndSort() {
 
     if (sortValue === "nom (A-Z)") {
         result.sort((a, b) => a.name.localeCompare(b.name));
+    }else if(sortValue === "nom (Z-A)"){
+        result.sort((a, b) => b.name.localeCompare(a.name));
     }
-
     else if (sortValue === "prix croissant") {
         result.sort((a, b) => Number(a.price) - Number(b.price));
-    }
-
-    else if (sortValue === "prix décroissant") {
+    }else if (sortValue === "prix décroissant") {
         result.sort((a, b) => Number(b.price) - Number(a.price));
+    }else if (sortValue === "quantité croissant"){
+        result.sort((a, b)=> Number(a.quantity) - Number(b.quantity));
+    }else if ( sortValue === "quantité décroissant"){
+        result.sort((a, b)=> Number(b.quantity) - Number(a.quantity));
     }
 
     renderPlants(result);
