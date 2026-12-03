@@ -3,7 +3,8 @@ import {getCity, getmeteo} from "./api.js";
 
 const villeinput = document.getElementById('ville');
 const WeatherContainer =document.getElementById('Weather');
-villeinput.addEventListener('input', async()=>{
+const search = document.getElementById('search')
+search.addEventListener('click', async()=>{
     const ville = villeinput.value;
     const city = await getCity(ville)
     const latitude = city.latitude
@@ -16,4 +17,9 @@ villeinput.addEventListener('input', async()=>{
             <p class="text-2xl">pluie ${weather.precipitation} mm</p>
             <p class="text-gray-900">condition douces : arrosage habituel</p>
     `;
+})
+villeinput.addEventListener('input', ()=>{
+    if(villeinput.value === ""){
+        WeatherContainer.innerHTML=""
+    }
 })
