@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <script type="module" src="data.js" defer></script>
+    <script type="module" src="script.js" defer></script>
+    <script type="module" src="plants.js" defer></script>
+    <script type="module" src="TableauDeBord.js" defer></script>
+    <script type="module" src="meteo.js" defer></script>
+</head>
+<body>
+    <header class="flex">
+        <h1 class="text-3xl text-green-800 m-5 font-bold">FloraDesk</h1>
+        <div class="ml-auto justify-end m-8">
+            <a href="index.html" class="bg-green-800 text-white hover:bg-green-900 rounded-2xl p-2 m-5 ">
+                    home</a>
+            <a href="meteo.html" class="bg-green-800 text-white hover:bg-green-900 rounded-2xl p-2 m-5 ">
+                    météo</a>
+        <a href="plants.html" class="bg-green-800 text-white hover:bg-green-900 rounded-2xl p-2 m-5 ">
+                    plants</a>
+        </div>
+    </header>
+    <main class="grid grid-cols-2 mt-7 lg:ml-5 justify-center items-center lg:gap-5">
+        <div class="bg-[#E4F0F4] rounded-2xl p-4 m-5 lg:grid lg:grid-rows-2 max-sm:w-70">
+            <div>
+                <p class="text-3xl">ville météo</p>
+                <input id="ville" type="text" placeholder="entrer la ville" class="border border-gray-500 rounded-2xl p-2 lg:w-170">
+            </div>
+            <div class="flex flex-col justify-center items-center ">
+                <p class="text-gray-900 font-bold text-5xl">19 °C</p>
+                <p class="text-3xl">vent 14 km/h</p>
+                <p class="text-2xl">pluie 0 mm</p>
+                <p class="text-gray-900">condition douces : arrosage habituel</p>
+            </div>
+        </div>
+        <img src="img/Why Seattle’s Weather Forecasts Are Difficult.jpg" alt="Weather" class="rounded-2xl lg:w-160  max-sm:hidden">
+    </main>
+    
+</body>
+</html>
