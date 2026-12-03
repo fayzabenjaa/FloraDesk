@@ -5,9 +5,37 @@ export async function getCity(ville) {
             throw new Error("error HTTP : " + response.status)
         }
         const position = await response.json();
-        console.log(position)
-        return position
+
+        if (!position.results || position.results.length === 0) {
+            throw new Error("Ville introuvable au Maroc.");
+        }
+
+        const cityData = position.results[0];
+
+        const latitude = cityData.latitude;
+        const longitude = cityData.longitude;
+        return cityData
     }catch(error){
         console.log("Error", error.message)
     }   
+}
+export async function getmeteo(ltt, lng) {
+    try {
+        const response = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${ltt}&longitude=${lng}&current=temperature_2m,precipitation,wind_speed_10m,weather_code&timezone=auto`
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const weather = await response.json();
+        console.log(weather.current)
+        return weather.current;
+        
+
+    } catch (error) {
+        console.error("Error fetching weather:", error.message);
+        throw error;
+    }
 }
