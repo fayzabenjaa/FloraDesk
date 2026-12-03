@@ -8,7 +8,7 @@ const categorie = document.getElementById('categorie');
 const trie = document.getElementById('trie');
 const alertBox = document.getElementById('alert');
 
-function renderPlants(plants) {
+function displayPlants(plants) {
     if (!plantsCountainer) return;
 
     plantsCountainer.innerHTML = "";
@@ -65,8 +65,6 @@ async function filterAndSort() {
     const searchValue = search ? search.value.toLowerCase().trim() : "";
     const categoryValue = categorie ? categorie.value : "toutes";
     const sortValue = trie ? trie.value : "";
-    console.log(search.value, categorie.value)
-    console.log(plantList)
 
     let result = plantList.filter(plant => {
         const matchName = plant.name.toLowerCase().includes(searchValue);
@@ -90,9 +88,11 @@ async function filterAndSort() {
         result.sort((a, b)=> Number(a.quantity) - Number(b.quantity));
     }else if ( sortValue === "quantité décroissant"){
         result.sort((a, b)=> Number(b.quantity) - Number(a.quantity));
+    }else if (sortValue === "default"){
+        return;
     }
 
-    renderPlants(result);
+    displayPlants(result);
 }
 
 if (search) {
