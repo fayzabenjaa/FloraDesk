@@ -10,13 +10,12 @@
     <script type="module" src="script.js" defer></script>
     <script type="module" src="plants.js" defer></script>
     <script type="module" src="TableauDeBord.js" defer></script>
-    <script type="module" src="meteo.js" defer></script>
 </head>
 
 <body class="bg-gray-100">
-    <header class="flex">
-        <h1 class="text-3xl text-green-800 m-5 font-bold">FloraDesk</h1>
-        <div class="ml-auto justify-end m-8">
+    <header class="lg:flex">
+        <img src="img/FloraDesk logo.svg" alt="FloraDesk logo" class="w-80 max-sm:w-60">
+        <div class="max-sm:flex max-sm:justify-center ml-auto justify-end m-8 max-sm:m-3">
             <a href="index.html" class="bg-green-800 text-white hover:bg-green-900 rounded-2xl p-2 m-5 ">
                     home</a>
             <a href="meteo.html" class="bg-green-800 text-white hover:bg-green-900 rounded-2xl p-2 m-5 ">
@@ -41,42 +40,42 @@
             <p class="text-gray-900 m-2 lg:text-3xl font-bold" id="ValeurTotale">0</p>
         </div>
     </nav>
-    <article class="flex max-sm:hidden mt-7">
+    <article class="lg:flex mt-7">
         <div id="popup"
-            class=" bg-white rounded-2xl lg:w-150 max-sm:w-80 lg:h-120 text-gray-900 m-10 z-100 ml-100 absolute">
-            <p class="font-bold text-2xl text-green-800 m-5">ajouter une plante</p>
+            class="bg-white rounded-2xl lg:w-150 lg:h-120 lg:text-gray-900 lg:m-10 z-100 lg:ml-100 absolute bg-fixed max-sm:w-70 max-sm:m-4 max-sm:h-125 max-sm:flex-row max-sm:text-start max-sm:justify-center max-sm:items-center max-sm:mt-10"    >
+            <p class="font-bold text-2xl text-green-800 lg:m-5 max-sm:m-2">ajouter une plante</p>
             <p id="error" class="text-red-500 m-2 "></p>
-            <div class=" grid grid-cols-2 ">
-                <input type="text" id="nom" placeholder="entrer le nom commun " class="bg-[#E4F0F4] rounded-2xl p-2 m-5 border">
+            <div class=" lg:grid lg:grid-cols-2 ">
+                <input type="text" id="nom" placeholder="entrer le nom commun " class="bg-[#E4F0F4] max-sm:w-60 rounded-2xl p-2 lg:m-5 max-sm:m-2 border">
                 <select name="categorie" id="addCategorie"
-                    class="border border-gray-500 rounded-2xl p-1 m-5 bg-[#E4F0F4]">
+                    class="border border-gray-500 rounded-2xl p-1 lg:m-5 max-sm:m-2 bg-[#E4F0F4] max-sm:w-60">
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Aromatique">Aromatique</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
                     <option value="Succulente">Succulente</option>
                     <option value="Plante ornementale">Plante ornementale</option>
                 </select>
-                <input type="text" id="scientificName" placeholder="entrer le nom scientific" class="bg-[#E4F0F4] rounded-2xl p-2 m-5 border">
-                <input type="number" id="quantity" placeholder="entrer quantity" class="bg-[#E4F0F4] rounded-2xl p-2 m-5 border">
-                <input type="number" id="price" placeholder="entrer le prix" class="bg-[#E4F0F4] rounded-2xl p-2 m-5 border">
-                <select name="watering" id="watering" class="border border-gray-500 rounded-2xl p-2 m-5 bg-[#E4F0F4]">
+                <input type="text" id="scientificName" placeholder="entrer le nom scientific" class="bg-[#E4F0F4] max-sm:w-60 rounded-2xl p-2 lg:m-5 max-sm:m-2 border">
+                <input type="number" id="quantity" placeholder="entrer quantity" class="bg-[#E4F0F4] max-sm:w-60 rounded-2xl p-2 lg:m-5 max-sm:m-2 border">
+                <input type="number" id="price" placeholder="entrer le prix" class="bg-[#E4F0F4] max-sm:w-60 rounded-2xl p-2 lg:m-5 max-sm:m-2 border">
+                <select name="watering" id="watering" class="border border-gray-500 rounded-2xl p-2 lg:m-5 max-sm:m-2 bg-[#E4F0F4] max-sm:w-60">
                     <option value="Fréquent">Fréquent</option>
                     <option value="Faible">Faible</option>
                     <option value="Modéré">Modéré</option>
                 </select>
-                <select name="exposition" id="exposition" class="border border-gray-500 rounded-2xl p-2 m-5 bg-[#E4F0F4]">
+                <select name="exposition" id="exposition" class="border border-gray-500 rounded-2xl p-2 lg:m-5 max-sm:m-2 bg-[#E4F0F4] max-sm:w-60">
                     <option value="Mi-ombre">Mi-ombre</option>
                     <option value="Plein soleil">Plein soleil</option>
                     <option value="Lumière indirecte">Lumière indirecte</option>
                     <option value="Ombre">Ombre</option>
                 </select>
-                <button id="addPlant" class="bg-green-800 text-white hover:bg-green-900 rounded-2xl p-2 m-5 ml-auto justify-end">+
+                <button id="addPlant" class="max-sm:flex max-sm:ml-auto max-sm:justify-end bg-green-800 text-white hover:bg-green-900 rounded-2xl p-2 lg:m-5 max-sm:m-2 ml-auto justify-end">+
                     ajouter la
                     plante</button>
             </div>
 
         </div>
-        <img src="img/Capture d'écran 2026-12-01 150321.png" alt="plants" class="w-full h-180  relative">
+        <img src="img/Capture d'écran 2026-12-01 150321.png" alt="plants" class="w-full lg:h-180 max-sm:h-full  lg:relative max-sm:absolute">
     </article>
 
     </article>
