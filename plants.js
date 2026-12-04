@@ -6,15 +6,25 @@ let plantList = AllPlants();
 const plantsCountainer = document.getElementById("PlantsCards");
 
 const addPlant = document.getElementById("addPlant");
-const nom = document.getElementById("nom");
+const nomedit = document.getElementById("nomedit");
+const name = document.getElementById('name')
 const addCategorie = document.getElementById("addCategorie");
 const scientificName = document.getElementById("scientificName");
+const scientificNameEdit = document.getElementById('scientificNameEdit')
 const quantity = document.getElementById("quantity");
+const quantityEdit = document.getElementById('quantityEdit')
 const price = document.getElementById("price");
+const priceEdit = document.getElementById('priceEdit')
 const watering = document.getElementById("watering");
+const wateringEdit = document.getElementById('wateringEdit')
 const exposition = document.getElementById("exposition");
+const expositionEdit = document.getElementById('expositionEdit')
 const img = document.getElementById('img')
+const imgEdit = document.getElementById('imgEdit')
+const errorEdit = document.getElementById('errorEdit')
 const error = document.getElementById('error')
+
+const nameRegex = /^[A-Za-z]$/;
 
 function displayPlants() {
   if (!plantsCountainer) return;
@@ -23,7 +33,7 @@ function displayPlants() {
 
   plantList.forEach((plant) => {
     plantsCountainer.innerHTML += `
-            <article class="bg-white rounded-2xl p-5 m-5 ${plant.quantity <= 5 ? "border border-red-500" : ""}">
+            <article class="bg-white rounded-2xl p-5 m-5 transition-all duration-300 hover:-translate-y-2 ${plant.quantity <= 5 ? "border border-red-500" : ""}">
                 ${plant.quantity <= 5 ? '<p class="bg-red-700 text-red-200 rounded-2xl p-1 w-26">stock critique</p>' : ""}
 
                 ${plant.image ? `<img src="${plant.image}" alt="${plant.scientificName}" class="w-50 h-50 lg:w-70 lg:h-60 m-1 rounded-2xl">` : ""}
@@ -72,7 +82,7 @@ if (addPlant) {
   addPlant.addEventListener("click", (e) => {
     const plant = {
       id: `plt-${Date.now()}`,
-      name: nom.value.trim(),
+      name: name.value.trim(),
       scientificName: scientificName.value.trim(),
       category: addCategorie.value,
       exposition: exposition.value,
@@ -81,14 +91,19 @@ if (addPlant) {
       price: Number(price.value),
     };
 
-    if (
-      !plant.name ||
-      !plant.scientificName ||
-      !plant.quantity ||
-      !plant.price
-    ) {
+    
+
+    if ( !plant.name || !plant.scientificName || !plant.quantity || !plant.price) {
+      error.innerHTML = `completer la formule`
       return;
+    }else if (plant.name != nameRegex){
+      error.innerHTML = `nom ne doix pas avoire des chifre`;
+      return;
+    }else if (plant.scientificName != nameRegex){
+      error.innerHTML = `nom scientific ne doix pas avoire des chifre`;
     }
+
+    error.innerHTML = "";
 
     plantList.push(plant);
 
@@ -100,7 +115,8 @@ if (addPlant) {
   });
 }
 
-plantsCountainer.addEventListener("click", (e) => {
+if(plantsCountainer){
+  plantsCountainer.addEventListener("click", (e) => {
   const buttonDelete = e.target.closest(".delet");
 
   if (!buttonDelete) return;
@@ -115,21 +131,25 @@ plantsCountainer.addEventListener("click", (e) => {
   displayPlants();
   tableauDeBord(plantList);
 });
+}
 
 const bgblur = document.getElementById("bgblur");
 const plantForm = document.getElementById("plantForm");
 
-plantForm.addEventListener("click", (e) => {
+if(plantForm){
+  plantForm.addEventListener("click", (e) => {
   const buttonClose = e.target.closest(".closepopup");
 
   if (!buttonClose) return;
 
   bgblur.classList.add("hidden");
 });
+}
 
 let editId = null;
 let currentUserCard = null;
-plantsCountainer.addEventListener("click", (e) => {
+if(plantsCountainer){
+  plantsCountainer.addEventListener("click", (e) => {
   const buttonEdit = e.target.closest(".modifie");
 
   if (!buttonEdit) return;
@@ -139,35 +159,41 @@ plantsCountainer.addEventListener("click", (e) => {
   currentUserCard = buttonEdit.closest('article')
   console.log(editId, currentUserCard)
 });
+}
 
 
-plantForm.addEventListener("submit", (e) => {
+if(plantForm){
+  plantForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const plant = {
+    const plantEdited = {
         id: editId !== null ? editId : `plt-${Date.now()}`,
-        name: nom.value.trim(),
-        scientificName: scientificName.value.trim(),
+        name: nomedit.value.trim(),
+        scientificName: scientificNameEdit.value.trim(),
         category: addCategorie.value,
-        exposition: exposition.value,
-        watering: watering.value,
-        quantity: Number(quantity.value),
-        price: Number(price.value),
-        image: img.value.trim()
+        exposition: expositionEdit.value,
+        watering: wateringEdit.value,
+        quantity: Number(quantityEdit.value),
+        price: Number(priceEdit.value),
+        image: imgEdit.value.trim()
     };
 
-    if (!plant.name || !plant.scientificName || quantity.value === "" || price.value === "") {
-        error.innerHTML = "Complete la formule";
+    if (!plantEdited.name || !plantEdited.scientificName || quantityEdit.value === "" || priceEdit.value === "") {
+        errorEdit.innerHTML = "Complete la formule";
         return;
+    }else if(plantEdited.name != nameRegex){
+      errorEdit.innerHTML = "le nom ne doix pas avoire des chifres"
+    }else if(plantEdited.scientificName != nameRegex){
+      errorEdit.innerHTML = "le nom scientific ne doix pas avoir des chifres"
     }
-    error.innerHTML = "";
+    errorEdit.innerHTML = "";
 
     if (editId !== null) {
         plantList = plantList.map(p =>
-            String(p.id) === editId ? plant : p
+            String(p.id) === editId ? plantEdited : p
         );
     } else {
-        plantList.push(plant);
+        plantList.push(plantEdited);
     }
     savePlayer(plantList);
 
@@ -181,3 +207,5 @@ plantForm.addEventListener("submit", (e) => {
     currentUserCard = null;
 
 });
+}
+
