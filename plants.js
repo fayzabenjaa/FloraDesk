@@ -7,7 +7,7 @@ const plantsCountainer = document.getElementById("PlantsCards");
 
 const addPlant = document.getElementById("addPlant");
 const nomedit = document.getElementById("nomedit");
-const name = document.getElementById('name')
+const name = document.getElementById('nom')
 const addCategorie = document.getElementById("addCategorie");
 const scientificName = document.getElementById("scientificName");
 const scientificNameEdit = document.getElementById('scientificNameEdit')
@@ -66,14 +66,11 @@ function displayPlants() {
 }
 
 async function initPlants() {
-  if(plantList.length === 0){
+  if (plantList.length === 0) {
     const plants = await getPlanets();
-    if(plants && plants.length >0){
-      plantList = plants;
+    plantList = plants;
     savePlayer(plantList);
-    }
   }
-
 
   displayPlants();
   tableauDeBord(plantList);

@@ -21,6 +21,7 @@ function reference(){
 
  export function tableauDeBord(plantList){
     if(references && QuantiteGlobale && ValeurTotale){
+        
         references.innerHTML=""
     QuantiteGlobale.innerHTML ="";
     ValeurTotale.innerHTML ="";

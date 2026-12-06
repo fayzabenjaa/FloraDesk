@@ -3,8 +3,8 @@ import {getCity, getmeteo} from "./api.js";
 
 const villeinput = document.getElementById('ville');
 const WeatherContainer =document.getElementById('Weather');
-const search = document.getElementById('search')
-search.addEventListener('click', async()=>{
+const searchMeteo = document.getElementById('searchMeteo')
+searchMeteo.addEventListener('click', async()=>{
     const ville = villeinput.value;
     const city = await getCity(ville)
     const latitude = city.latitude

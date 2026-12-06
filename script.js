@@ -1,5 +1,5 @@
-import { AllPlants } from "./js/localstorage.js";
-import { getPlanets } from "./js/data.js";
+import { AllPlants } from "./localstorage.js";
+import { getPlanets } from "./data.js";
 let plantList = AllPlants();
 
 const plantsCountainer = document.getElementById('PlantsCards');

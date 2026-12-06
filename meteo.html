@@ -1,16 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <script type="module" src="data.js" defer></script>
-    <script type="module" src="script.js" defer></script>
-    <script type="module" src="plants.js" defer></script>
-    <script type="module" src="TableauDeBord.js" defer></script>
-    <script type="module" src="meteo.js" defer></script>
+    <script type="module" src="./meteo.js"></script>
 </head>
+
 <body class="bg-gray-100">
     <header class="lg:flex">
         <img src="img/FloraDesk logo.svg" alt="FloraDesk logo" class="w-80 max-sm:w-60">
@@ -19,17 +17,17 @@
                       font-bold text-sm sm:text-base
                       hover:bg-green-600 hover:scale-105
                       transition-all duration-300">
-                    home</a>
+                home</a>
             <a href="meteo.html" class="bg-green-600 text-white px-5 py-3 rounded-2xl
                       font-bold text-sm sm:text-base
                       hover:bg-green-900 hover:scale-105
                       transition-all duration-300">
-                    météo</a>
-        <a href="plants.html" class="text-green-800 px-5 py-3 rounded-2xl
+                météo</a>
+            <a href="plants.html" class="text-green-800 px-5 py-3 rounded-2xl
                       font-bold text-sm sm:text-base
                       hover:bg-green-600 hover:scale-105
                       transition-all duration-300">
-                    plants</a>
+                plants</a>
         </div>
     </header>
     <main class="lg:grid lg:grid-cols-2 mt-7 lg:ml-5 justify-center items-center lg:gap-5">
@@ -37,16 +35,19 @@
             <div>
                 <p class="text-3xl">ville météo</p>
                 <div class="flex gap-2">
-                    <input id="ville" type="text" placeholder="entrer la ville" class="border border-gray-500 rounded-2xl p-2 lg:w-150 ">
+                    <input id="ville" type="text" placeholder="entrer la ville"
+                        class="border border-gray-500 rounded-2xl p-2 lg:w-150 ">
                     <button id="searchMeteo" class="border border-gray-500 rounded-2xl p-2 ">search</button>
                 </div>
             </div>
             <div id="Weather" class="flex flex-col justify-center items-center ">
-                
+
             </div>
         </div>
-        <img src="img/Metcheck_com - Weather Forecast Discussions….jpg" alt="Weather" class="rounded-2xl lg:w-160 max-sm:m-4 max-sm:w-73">
+        <img src="img/Metcheck_com - Weather Forecast Discussions….jpg" alt="Weather"
+            class="rounded-2xl lg:w-160 max-sm:m-4 max-sm:w-73">
     </main>
-    
+
 </body>
+
 </html>
