@@ -24,7 +24,7 @@ const imgEdit = document.getElementById('imgEdit')
 const errorEdit = document.getElementById('errorEdit')
 const error = document.getElementById('error')
 
-const nameRegex = /^[A-Za-z]+$/;
+const nameRegex = /\d/;
 
 function displayPlants() {
   if (!plantsCountainer) return;
@@ -91,16 +91,19 @@ if (addPlant) {
       price: Number(price.value),
     };
 
-    
+    console.log(nameRegex.test(plant.name.trim()))
 
-    if ( !plant.name || !plant.scientificName || !plant.quantity || !plant.price) {
+    if ( !plant.name.trim() || !plant.scientificName.trim() || !plant.quantity || !plant.price) {
       error.innerHTML = `Compléter le formulaire`
       return;
-    }else if (!nameRegex.test(plant.name)){
+    }
+    if (nameRegex.test(plant.name.trim())){
       error.innerHTML = `Le nom ne doit pas contenir de chiffres`;
       return;
-    }else if (!nameRegex.test(plant.scientificName)){
+    }
+    if (nameRegex.test(plant.scientificName.trim())){
       error.innerHTML = `Le nom ne doit pas contenir de chiffres`;
+      return;
     }
     
     error.innerHTML = "";
@@ -182,10 +185,10 @@ if(plantForm){
     if (!plantEdited.name || !plantEdited.scientificName || quantityEdit.value === "" || priceEdit.value === "") {
         errorEdit.innerHTML = "Compléter le formulaire";
         return;
-    }else if(!nameRegex.test(plantEdited.name)){
+    }else if(nameRegex.test(plantEdited.name.trim())){
       errorEdit.innerHTML = "Le nom ne doit pas contenir de chiffres"
       return;
-    }else if(!nameRegex.test(plantEdited.scientificName)){
+    }else if(nameRegex.test(plantEdited.scientificName.trim())){
       errorEdit.innerHTML = "Le nom ne doit pas contenir de chiffres"
       return;
     }
