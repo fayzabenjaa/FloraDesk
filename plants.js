@@ -24,7 +24,7 @@ const imgEdit = document.getElementById('imgEdit')
 const errorEdit = document.getElementById('errorEdit')
 const error = document.getElementById('error')
 
-const nameRegex = /^[A-Za-z]$/;
+const nameRegex = /^[A-Za-z]+$/;
 
 function displayPlants() {
   if (!plantsCountainer) return;
@@ -94,15 +94,15 @@ if (addPlant) {
     
 
     if ( !plant.name || !plant.scientificName || !plant.quantity || !plant.price) {
-      error.innerHTML = `completer la formule`
+      error.innerHTML = `Compléter le formulaire`
       return;
-    }else if (plant.name != nameRegex){
-      error.innerHTML = `nom ne doix pas avoire des chifre`;
+    }else if (!nameRegex.test(plant.name)){
+      error.innerHTML = `Le nom ne doit pas contenir de chiffres`;
       return;
-    }else if (plant.scientificName != nameRegex){
-      error.innerHTML = `nom scientific ne doix pas avoire des chifre`;
+    }else if (!nameRegex.test(plant.scientificName)){
+      error.innerHTML = `Le nom ne doit pas contenir de chiffres`;
     }
-
+    
     error.innerHTML = "";
 
     plantList.push(plant);
@@ -177,14 +177,17 @@ if(plantForm){
         price: Number(priceEdit.value),
         image: imgEdit.value.trim()
     };
+    console.log(nameRegex.test(plantEdited.name))
 
     if (!plantEdited.name || !plantEdited.scientificName || quantityEdit.value === "" || priceEdit.value === "") {
-        errorEdit.innerHTML = "Complete la formule";
+        errorEdit.innerHTML = "Compléter le formulaire";
         return;
-    }else if(plantEdited.name != nameRegex){
-      errorEdit.innerHTML = "le nom ne doix pas avoire des chifres"
-    }else if(plantEdited.scientificName != nameRegex){
-      errorEdit.innerHTML = "le nom scientific ne doix pas avoir des chifres"
+    }else if(!nameRegex.test(plantEdited.name)){
+      errorEdit.innerHTML = "Le nom ne doit pas contenir de chiffres"
+      return;
+    }else if(!nameRegex.test(plantEdited.scientificName)){
+      errorEdit.innerHTML = "Le nom ne doit pas contenir de chiffres"
+      return;
     }
     errorEdit.innerHTML = "";
 
