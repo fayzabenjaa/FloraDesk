@@ -66,11 +66,14 @@ function displayPlants() {
 }
 
 async function initPlants() {
-  if (plantList.length === 0) {
+  if(plantList.length === 0){
     const plants = await getPlanets();
-    plantList = plants;
+    if(plants && plants.length >0){
+      plantList = plants;
     savePlayer(plantList);
+    }
   }
+
 
   displayPlants();
   tableauDeBord(plantList);
