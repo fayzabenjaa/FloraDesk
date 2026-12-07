@@ -30,7 +30,6 @@ export async function getmeteo(ltt, lng) {
         }
 
         const weather = await response.json();
-        console.log(weather.current)
         return weather.current;
         
 

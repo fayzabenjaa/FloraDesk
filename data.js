@@ -14,15 +14,19 @@ export async function getPlanets() {
         return [];
     }
 }
+
 export async function getWeather() {
-    try{
-        const response = await fetch("weather.json")
-        const data = await response.json()
-        const weather = data.weather
-        console.log(weather)
-        return weather;
-    }catch(error){
-        console.error('error :', error)
+    try {
+        const response = await fetch("./weather.json");
+        console.log("Response:", response);
+
+        const data = await response.json();
+
+        return data;
+
+    } catch (error) {
+        console.error("Error:", error);
     }
 }
+
 
