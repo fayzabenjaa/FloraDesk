@@ -7,13 +7,15 @@ export async function getCity(ville) {
         const position = await response.json();
 
         if (!position.results || position.results.length === 0) {
+            const WeatherContainer = document.getElementById('Weather')
+            WeatherContainer.innerHTML = "";
+      WeatherContainer.innerHTML+= `
+      <p class="text-red-500 font-bold ">ville introvable</p>
+      `; 
             throw new Error("Ville introuvable au Maroc.");
         }
 
         const cityData = position.results[0];
-
-        const latitude = cityData.latitude;
-        const longitude = cityData.longitude;
         return cityData
     }catch(error){
         console.log("Error", error.message)

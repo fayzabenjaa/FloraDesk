@@ -8,7 +8,8 @@ const searchMeteo = document.getElementById('searchMeteo')
 searchMeteo.addEventListener('click', async()=>{
     const ville = villeinput.value;
     const city = await getCity(ville)
-    const latitude = city.latitude
+    if(city.latitude || city.longitude){
+        const latitude = city.latitude
     const longitude = city.longitude
     const weather = await getmeteo(latitude, longitude)
     weathercode = await getWeather();
@@ -20,11 +21,8 @@ searchMeteo.addEventListener('click', async()=>{
             <p class="text-2xl">pluie ${weather.precipitation} mm</p>
             <p class="text-gray-900">condition douces : ${description}</p>
     `;
-})
-villeinput.addEventListener('input', ()=>{
-    if(villeinput.value === ""){
-        WeatherContainer.innerHTML=""
     }
 })
+
 
 

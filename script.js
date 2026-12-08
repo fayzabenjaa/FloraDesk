@@ -68,8 +68,7 @@ function filterAndSort() {
     let result = plantList.filter(plant => {
         const matchName = plant.name.toLowerCase().includes(searchValue);
 
-        const matchCategory = categoryValue === "toutes" ||
-            plant.category === categoryValue;
+        const matchCategory = categoryValue === "toutes" || plant.category === categoryValue;
 
         return matchName && matchCategory;
     });

@@ -149,6 +149,7 @@ if(plantForm){
 });
 }
 
+
 let editId = null;
 let currentUserCard = null;
 if(plantsCountainer){
@@ -160,7 +161,7 @@ if(plantsCountainer){
   bgblur.classList.remove("hidden");
   editId = String(buttonEdit.dataset.id);
   currentUserCard = buttonEdit.closest('article')
-  console.log(editId, currentUserCard)
+  
 });
 }
 
