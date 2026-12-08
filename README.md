@@ -61,14 +61,8 @@ The initial plant inventory is loaded from `plants.json`.
 
 Plant modifications are saved in the browser using LocalStorage.
 
-## 🌦️ Weather API
+## Weather API
 
 Weather information is provided by [Open-Meteo](https://open-meteo.com/)
 
-## Author
 
-Created by [fayzabenjaa](https://github.com/fayzabenjaa).
-
----
-
-for easier plant inventory management
